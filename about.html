@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About – Chloe Polit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #fdfbf7 0%, #f8f6f1 25%, #faf8f3 50%, #f8f6f1 75%, #fdfbf7 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; color: #1a1a1a; line-height: 1.6; min-height: 100vh; }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+        .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        header { padding: 1.25rem 0; position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.93); backdrop-filter: blur(16px); border-bottom: 2px solid #2563eb; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: #1a1a1a; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #4b5563; text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.25s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; background: #2563eb; transition: width 0.25s; }
+        nav a:hover { color: #2563eb; } nav a:hover::after { width: 100%; }
+        .glass { background: rgba(255,255,255,0.78); backdrop-filter: blur(10px); border: 2px solid #2563eb; box-shadow: 0 6px 24px rgba(37,99,235,0.09); border-radius: 16px; }
+        .tag { font-size: 0.75rem; padding: 0.25rem 0.7rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 20px; color: #2563eb; font-weight: 500; display: inline-block; }
+        .section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: #2563eb; font-weight: 700; margin-bottom: 0.3rem; }
+        .page-hero { padding: 3rem 0 2rem; text-align: center; }
+        .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; color: #1a1a1a; }
+        section { padding: 1.25rem 0; }
+        .card { padding: 2rem; margin-bottom: 0; }
+        .card-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: #1a1a1a; margin-bottom: 1.25rem; }
+        .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; }
+        .body-text p { color: #374151; font-size: 0.9rem; line-height: 1.8; margin-bottom: 1rem; }
+        .body-text p:first-child { font-size: 0.95rem; font-weight: 500; color: #1a1a1a; }
+        /* TIMELINE */
+        .timeline { display: flex; flex-direction: column; gap: 0; }
+        .tl-item { display: grid; grid-template-columns: 80px 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #e5e7eb; }
+        .tl-item:last-child { border-bottom: none; }
+        .tl-year { font-size: 0.8rem; font-weight: 700; color: #2563eb; padding-top: 0.15rem; }
+        .tl-content h4 { font-weight: 600; font-size: 0.9rem; color: #1a1a1a; margin-bottom: 0.25rem; }
+        .tl-content p { font-size: 0.85rem; color: #4b5563; line-height: 1.6; }
+        /* SKILLS */
+        .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .skill-cat h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: #1a1a1a; margin-bottom: 0.6rem; }
+        .skill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        /* AWARDS */
+        .awards-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        .award-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 0.75rem 1rem; background: #f0f7ff; border-radius: 10px; border-left: 3px solid #2563eb; }
+        .award-title { font-weight: 600; font-size: 0.875rem; color: #1a1a1a; }
+        .award-org { font-size: 0.8rem; color: #6b7280; margin-top: 0.15rem; }
+        .award-date { font-size: 0.8rem; color: #2563eb; font-weight: 600; white-space: nowrap; margin-left: 1rem; }
+        footer { padding: 2rem 0; text-align: center; color: #9ca3af; font-size: 0.825rem; border-top: 1px solid #e5e7eb; }
+        @media(max-width:768px){ .two-col{grid-template-columns:1fr;gap:1.5rem} .skills-grid{grid-template-columns:1fr} }
+        @media(max-width:640px){ .header-content{flex-direction:column;gap:.75rem} nav ul{gap:1rem;flex-wrap:wrap;justify-content:center} .award-item{flex-direction:column} .award-date{margin-left:0;margin-top:.25rem} }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-wide">
+            <div class="header-content">
+                <a href="index.html" class="logo">Chloe Polit</a>
+                <nav><ul>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul></nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="section-label">Background</div>
+                <h1 class="page-title">About Me</h1>
+            </div>
+        </section>
+
+        <!-- BIO + TIMELINE -->
+        <section>
+            <div class="container">
+                <div class="card glass">
+                    <div class="two-col">
+                        <div class="body-text">
+                            <p>I'm a WPI double major in Computer Science and Interactive Media &amp; Game Design (Class of 2027), recognized as a Presidential Scholar, STAR Fellow, and Theory &amp; Practice Award recipient.</p>
+                            <p>My work sits at the intersection of software engineering and human-centered design. I'm drawn to projects where technical rigor and user empathy reinforce each other — whether that's building a game engine from scratch, running a crowdsourced UX study, or designing a gamified productivity system that actually changes behavior.</p>
+                            <p>In Summer 2024, I conducted independent field research in Japan on how cultural aesthetics shape digital design and global media — producing an analytical framework applied to UI/UX and game systems. In Summer 2025, I led a full research cycle under the WPI STAR Fellowship: designing a web prototype, recruiting and running a 30-person user study, and presenting findings at WPI.</p>
+                            <p>On campus I serve as Stage Manager of Technichords A Cappella, am a member of the Omicron Delta Kappa Leadership Honor Society, and have held leadership roles in Alden Voices and Alpha Xi Delta.</p>
+                        </div>
+                        <div>
+                            <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:#1a1a1a;margin-bottom:1rem;">Timeline</h3>
+                            <div class="timeline">
+                                <div class="tl-item">
+                                    <div class="tl-year">2025</div>
+                                    <div class="tl-content"><h4>WPI STAR Fellowship</h4><p>Led independent UX research on gamification and cognitive efficiency. Deployed crowdsourced study (n=30), analyzed results, presented findings.</p></div>
+                                </div>
+                                <div class="tl-item">
+                                    <div class="tl-year">2024</div>
+                                    <div class="tl-content"><h4>Field Research — Japan</h4><p>Independent cross-cultural study on aesthetic influences in global media design. IQP project in Prague on Zoo Praha's mobile app.</p></div>
+                                </div>
+                                <div class="tl-item">
+                                    <div class="tl-year">2023</div>
+                                    <div class="tl-content"><h4>Started at WPI</h4><p>Enrolled in CS &amp; IMGD double major. Awarded Presidential Scholarship. Joined Technichords, Alden Voices, and Alpha Xi Delta.</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section>
+            <div class="container">
+                <div class="card glass">
+                    <h2 class="card-title">Technical Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-cat"><h3>Programming Languages</h3>
+                            <div class="skill-list"><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">R</span><span class="tag">HTML/CSS</span></div>
+                        </div>
+                        <div class="skill-cat"><h3>Frameworks &amp; Engines</h3>
+                            <div class="skill-list"><span class="tag">Unity</span><span class="tag">SFML</span><span class="tag">React</span><span class="tag">Node.js</span></div>
+                        </div>
+                        <div class="skill-cat"><h3>Tools &amp; Platforms</h3>
+                            <div class="skill-list"><span class="tag">Figma</span><span class="tag">Firebase</span><span class="tag">ReVISit</span><span class="tag">Prolific</span><span class="tag">Qualtrics</span><span class="tag">GitHub</span><span class="tag">Wwise</span></div>
+                        </div>
+                        <div class="skill-cat"><h3>Practices</h3>
+                            <div class="skill-list"><span class="tag">UX Research</span><span class="tag">User Testing</span><span class="tag">Data Analysis</span><span class="tag">Thematic Coding</span><span class="tag">Agile</span><span class="tag">System Design</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AWARDS & LEADERSHIP -->
+        <section>
+            <div class="container">
+                <div class="card glass">
+                    <h2 class="card-title">Honors &amp; Leadership</h2>
+                    <div class="awards-list">
+                        <div class="award-item">
+                            <div><div class="award-title">WPI Presidential Scholar</div><div class="award-org">Worcester Polytechnic Institute</div></div>
+                            <div class="award-date">2023–Present</div>
+                        </div>
+                        <div class="award-item">
+                            <div><div class="award-title">STAR Fellowship Recipient</div><div class="award-org">WPI Student-Faculty Research · Summer 2025</div></div>
+                            <div class="award-date">2025</div>
+                        </div>
+                        <div class="award-item">
+                            <div><div class="award-title">Theory &amp; Practice Award</div><div class="award-org">Worcester Polytechnic Institute</div></div>
+                            <div class="award-date">2025</div>
+                        </div>
+                        <div class="award-item">
+                            <div><div class="award-title">Member, Omicron Delta Kappa (ODK) Leadership Honor Society</div><div class="award-org">Worcester Polytechnic Institute</div></div>
+                            <div class="award-date">2025–Present</div>
+                        </div>
+                        <div class="award-item">
+                            <div><div class="award-title">Stage Manager, Technichords A Cappella</div><div class="award-org">Worcester Polytechnic Institute</div></div>
+                            <div class="award-date">2024–Present</div>
+                        </div>
+                        <div class="award-item">
+                            <div><div class="award-title">Social Chair, Alden Voices A Cappella</div><div class="award-org">Worcester Polytechnic Institute</div></div>
+                            <div class="award-date">2023–2024</div>
+                        </div>
+                        <div class="award-item">
+                            <div><div class="award-title">Historian &amp; Song Chair, Alpha Xi Delta</div><div class="award-org">Worcester Polytechnic Institute</div></div>
+                            <div class="award-date">2023–2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container-wide">
+            <p>&copy; 2026 Chloe Polit · cmpolit@wpi.edu · <a href="https://github.com/chloepolit" style="color:#2563eb;">GitHub</a></p>
+        </div>
+    </footer>
+</body>
+</html>

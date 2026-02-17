@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamification & Cognitive Efficiency – Chloe Polit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #fdfbf7 0%, #f8f6f1 25%, #faf8f3 50%, #f8f6f1 75%, #fdfbf7 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; color: #1a1a1a; line-height: 1.6; min-height: 100vh; }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        header { padding: 1.25rem 0; position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.93); backdrop-filter: blur(16px); border-bottom: 2px solid #2563eb; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: #1a1a1a; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #4b5563; text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.25s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; background: #2563eb; transition: width 0.25s; }
+        nav a:hover { color: #2563eb; } nav a:hover::after { width: 100%; }
+        .glass { background: rgba(255,255,255,0.78); backdrop-filter: blur(10px); border: 2px solid #2563eb; box-shadow: 0 6px 24px rgba(37,99,235,0.09); border-radius: 16px; }
+        .btn { padding: 0.7rem 1.6rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.875rem; transition: all 0.25s; display: inline-block; }
+        .btn-primary { background: #2563eb; color: #fff; border: 2px solid #2563eb; }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+        .btn-secondary { background: #fff; color: #2563eb; border: 2px solid #2563eb; }
+        .btn-secondary:hover { background: #eff6ff; transform: translateY(-2px); }
+        .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #2563eb; text-decoration: none; font-size: 0.875rem; font-weight: 600; margin-bottom: 1.75rem; transition: all 0.2s; }
+        .back-link:hover { gap: 0.6rem; }
+        /* HERO */
+        .project-hero { padding: 2.5rem 0 1.5rem; }
+        .project-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; color: #1a1a1a; margin-bottom: 0.6rem; }
+        .project-subtitle { color: #6b7280; font-size: 1rem; margin-bottom: 1.25rem; }
+        .tag { font-size: 0.75rem; padding: 0.25rem 0.7rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 20px; color: #2563eb; font-weight: 500; display: inline-block; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+        .hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        /* SECTIONS */
+        section { padding: 1.5rem 0; }
+        .section-card { padding: 2rem; margin-bottom: 0; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: #1a1a1a; margin-bottom: 1.25rem; }
+        /* FINAL RESULT - image above text */
+        .result-media { width: 100%; border-radius: 10px; border: 1px solid #dbeafe; margin-bottom: 1.25rem; display: block; max-height: 480px; object-fit: contain; }
+        .result-placeholder { width: 100%; min-height: 220px; background: #f0f7ff; border: 2px dashed #bfdbfe; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #93c5fd; font-size: 0.9rem; margin-bottom: 1.25rem; }
+        /* STATS */
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+        .stat-box { text-align: center; padding: 1.25rem 1rem; background: #f0f7ff; border-radius: 12px; border: 1px solid #dbeafe; }
+        .stat-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: #2563eb; line-height: 1; }
+        .stat-label { font-size: 0.8rem; color: #6b7280; margin-top: 0.35rem; }
+        /* PROCESS */
+        .process-step { padding: 1.5rem 0; border-bottom: 1px solid #e5e7eb; }
+        .process-step:last-child { border-bottom: none; padding-bottom: 0; }
+        .step-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
+        .step-number { width: 36px; height: 36px; background: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+        .step-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: #1a1a1a; }
+        .step-content { color: #374151; font-size: 0.9rem; line-height: 1.75; }
+        .step-content p { margin-bottom: 0.75rem; }
+        .step-content ul { margin-left: 1.25rem; margin-top: 0.5rem; }
+        .step-content li { margin-bottom: 0.4rem; }
+        .step-image { width: 100%; border-radius: 10px; border: 1px solid #dbeafe; margin-top: 1rem; display: block; max-height: 360px; object-fit: contain; }
+        .img-placeholder { width: 100%; min-height: 160px; background: #f0f7ff; border: 2px dashed #bfdbfe; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #93c5fd; font-size: 0.85rem; margin-top: 1rem; }
+        footer { padding: 2rem 0; text-align: center; color: #9ca3af; font-size: 0.825rem; border-top: 1px solid #e5e7eb; }
+        @media(max-width:640px){ .header-content{flex-direction:column;gap:.75rem} nav ul{gap:1rem;flex-wrap:wrap;justify-content:center} .stats-row{grid-template-columns:1fr} }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-wide">
+            <div class="header-content">
+                <a href="index.html" class="logo">Chloe Polit</a>
+                <nav><ul>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul></nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="container">
+                <a href="projects.html" class="back-link">← Back to Projects</a>
+                <h1 class="project-title">Effects of Gamification on Cognitive Efficiency</h1>
+                <p class="project-subtitle">WPI STAR Fellowship Research Project · Summer 2025 · Independent Study</p>
+                <div class="project-tags">
+                    <span class="tag">Figma</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">ReVISit</span><span class="tag">Firebase</span><span class="tag">Prolific</span><span class="tag">GitHub</span>
+                </div>
+                <div class="hero-links">
+                    <a href="STAR_Poster.png" class="btn btn-primary" target="_blank">View Poster</a>
+                    <a href="https://github.com/chloepolit/reVISit" class="btn btn-secondary" target="_blank">GitHub →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL RESULT -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Final Result</h2>
+                    <img src="STAR_Poster.png" alt="STAR Research Poster" class="result-media">
+                    <div class="result-placeholder" style="display:none;">[ STAR_Poster.png ]</div>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;">Completed a full 10-week independent research cycle under the WPI STAR Fellowship. Delivered a research poster, written report, and live presentation to faculty. The study identified statistically significant differences in perceived motivation between gamified and non-gamified productivity interfaces, with specific elements — progress bars and streaks — rated most impactful by participants.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Project Overview</h2>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;margin-bottom:0.75rem;">Independently designed and prototyped a web-based productivity management system integrating gamification mechanics, including progress bars, achievement badges, streaks, and real-time visual feedback, to investigate their effect on user focus and task completion efficiency.</p>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;margin-bottom:0.75rem;">Conducted crowdsourced user studies (n=30) via Prolific, deployed through the ReVISit platform with Firebase as the data backend. Results were analyzed using both quantitative methods and qualitative thematic coding to identify which specific gamification elements produced measurable improvements in motivation and productivity.</p>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;">The research drew on prior literature including Duolingo's gamification model, comparative analysis of Notion vs. Evernote, and published studies on mobile-assisted learning to establish a grounded theoretical framework.</p>
+                    <div class="stats-row">
+                        <div class="stat-box"><div class="stat-value">30</div><div class="stat-label">Crowdsourced participants</div></div>
+                        <div class="stat-box"><div class="stat-value">10 wks</div><div class="stat-label">Research duration</div></div>
+                        <div class="stat-box"><div class="stat-value">2</div><div class="stat-label">Study iterations</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEVELOPMENT PROCESS -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Development Process</h2>
+
+                    <div class="process-step">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title">Research &amp; Scoping</h3>
+                        </div>
+                        <div class="step-content">
+                            <p>Established the research question and theoretical grounding by surveying existing literature on gamification in productivity and learning contexts. Key sources included Duolingo's gamification case studies, comparative reviews of Notion and Evernote, and peer-reviewed papers on mobile-assisted language learning mechanics.</p>
+                            <p>Conducted a stakeholder interview with a UX designer (Aleks) to align the technical approach with real user-side research needs and clarify what was attainable within scope. Key early questions included: <em>What current task-management platforms do users rely on? Do they already include gamification features, and if so, which are useful?</em></p>
+                            <ul>
+                                <li>Identified core gamification elements to test: progress bars, badges, streaks, real-time visual feedback</li>
+                                <li>Defined research scope: simulated in-browser productivity app with add-task flows and example sequences</li>
+                                <li>Selected ReVISit as study platform and Firebase for data collection; Prolific for participant recruitment</li>
+                                <li>Established IRB-aligned methodology with think-aloud protocol and debrief survey</li>
+                            </ul>
+                            <img src="InitialPrototype.png" alt="First Prototype" class="result-media">
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title">Prototype Design &amp; Study Instrument Build</h3>
+                        </div>
+                        <div class="step-content">
+                            <p>Designed high-fidelity Figma prototypes of a gamified and a non-gamified productivity interface for side-by-side comparison in the study. Prototypes simulated adding tasks, viewing streaks, earning badges, and tracking progress — keeping UI complexity low to isolate the gamification variable.</p>
+                            <p>Built the study instrument in ReVISit with three components:</p>
+                            <ul>
+                                <li><strong>Intake survey:</strong> current task management tools used, prior experience with gamified platforms, baseline motivation levels</li>
+                                <li><strong>Image/interaction components:</strong> prototype screenshots with embedded response questions; think-aloud enabled for qualitative capture</li>
+                                <li><strong>Debrief questionnaire:</strong> which elements were most noticeable, perceived motivation change, missing or improvable features</li>
+                            </ul>
+                            <p>Connected ReVISit to Firebase for real-time response capture. Coordinated repository setup with research supervisor (Harrison) to ensure reproducibility.</p>
+                            <img src="Second Prototype.png" alt="Second Prototype" class="result-media">
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title">Pilot Study &amp; Iteration</h3>
+                        </div>
+                        <div class="step-content">
+                            <p>Deployed the initial prototype form and ran a pilot with 5 participants using a think-aloud protocol. Collected both quantitative Likert-scale responses and qualitative verbal feedback to identify friction points in the study flow and prototype design.</p>
+                            <ul>
+                                <li>Iterated on prototype screens based on pilot feedback, clarified task flows and adjusted badge visibility</li>
+                                <li>Refined ReVISit survey components (form structure, markdown layout, image sequencing)</li>
+                                <li>Enabled Firebase logging and resolved repository conflicts with supervisor's branch</li>
+                                <li>Explored Prolific deployment options and prepared participant-facing study description</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header">
+                            <div class="step-number">4</div>
+                            <h3 class="step-title">Full Data Collection (n=30)</h3>
+                        </div>
+                        <div class="step-content">
+                            <p>Deployed the refined study to 30 crowdsourced participants via Prolific. Collected structured survey responses, image-based interaction data, and qualitative open-ended feedback across all three study components.</p>
+                            <ul>
+                                <li>Managed live data pipeline: ReVISit → Firebase → exported CSV for analysis</li>
+                                <li>Monitored response quality and flagged incomplete or low-attention submissions</li>
+                                <li>Ran quantitative analysis on Likert-scale motivation and task efficiency ratings</li>
+                                <li>Applied thematic coding to open-ended responses to identify patterns in qualitative feedback</li>
+                            </ul>
+                            <img src="VIEWData.png" alt="View Graph" class="result-media">
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header">
+                            <div class="step-number">5</div>
+                            <h3 class="step-title">Analysis, Report &amp; Presentation</h3>
+                        </div>
+                        <div class="step-content">
+                            <p>Consolidated all quantitative and qualitative findings into a full research report including: abstract, introduction, literature review, methodology, study results, discussion, and future work. Produced a research poster and delivered a final presentation to WPI faculty and peers.</p>
+                            <ul>
+                                <li>Progress bars and streaks were rated the most motivating gamification elements by participants</li>
+                                <li>Gamified interface scored significantly higher on perceived motivation to complete tasks</li>
+                                <li>Qualitative feedback highlighted desire for social/collaborative gamification features not present in prototype</li>
+                                <li>Identified next steps: expanded sample, longitudinal study, and integration of social comparison mechanics</li>
+                            </ul>
+                            <img src="UserResults.png" alt="User Results" class="result-media">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container-wide">
+            <p>&copy; 2026 Chloe Polit · cmpolit@wpi.edu · <a href="https://github.com/chloepolit" style="color:#2563eb;">GitHub</a></p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraPatch – Chloe Polit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #fdfbf7 0%, #f8f6f1 25%, #faf8f3 50%, #f8f6f1 75%, #fdfbf7 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; color: #1a1a1a; line-height: 1.6; min-height: 100vh; }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        header { padding: 1.25rem 0; position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.93); backdrop-filter: blur(16px); border-bottom: 2px solid #2563eb; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: #1a1a1a; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #4b5563; text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.25s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; background: #2563eb; transition: width 0.25s; }
+        nav a:hover { color: #2563eb; } nav a:hover::after { width: 100%; }
+        .glass { background: rgba(255,255,255,0.78); backdrop-filter: blur(10px); border: 2px solid #2563eb; box-shadow: 0 6px 24px rgba(37,99,235,0.09); border-radius: 16px; }
+        .btn { padding: 0.7rem 1.6rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.875rem; transition: all 0.25s; display: inline-block; }
+        .btn-primary { background: #2563eb; color: #fff; border: 2px solid #2563eb; }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+        .btn-secondary { background: #fff; color: #2563eb; border: 2px solid #2563eb; }
+        .btn-secondary:hover { background: #eff6ff; transform: translateY(-2px); }
+        .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #2563eb; text-decoration: none; font-size: 0.875rem; font-weight: 600; margin-bottom: 1.75rem; transition: all 0.2s; }
+        .back-link:hover { gap: 0.6rem; }
+        .project-hero { padding: 2.5rem 0 1.5rem; }
+        .project-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; color: #1a1a1a; margin-bottom: 0.6rem; }
+        .project-subtitle { color: #6b7280; font-size: 1rem; margin-bottom: 1.25rem; }
+        .tag { font-size: 0.75rem; padding: 0.25rem 0.7rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 20px; color: #2563eb; font-weight: 500; display: inline-block; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+        .hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        section { padding: 1.5rem 0; }
+        .section-card { padding: 2rem; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: #1a1a1a; margin-bottom: 1.25rem; }
+        /* SLIDESHOW */
+        .slideshow { position: relative; background: #1a1a1a; border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+        .slides { display: flex; transition: transform 0.4s ease; }
+        .slide { min-width: 100%; }
+        .slide img, .slide video { width: 100%; max-height: 460px; object-fit: contain; display: block; background: #1a1a1a; }
+        .slide-placeholder { width: 100%; height: 300px; background: #f0f7ff; border: 2px dashed #bfdbfe; display: flex; align-items: center; justify-content: center; color: #93c5fd; font-size: 0.875rem; border-radius: 10px; }
+        .slide-caption { padding: 0.6rem 1rem; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.8rem; text-align: center; }
+        .slide-controls { display: flex; justify-content: center; align-items: center; gap: 1rem; padding: 0.75rem; background: rgba(0,0,0,0.04); }
+        .slide-btn { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #2563eb; background: #fff; color: #2563eb; font-size: 1rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+        .slide-btn:hover { background: #2563eb; color: #fff; }
+        .slide-dots { display: flex; gap: 6px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #bfdbfe; cursor: pointer; transition: background 0.2s; }
+        .dot.active { background: #2563eb; }
+        /* STATS */
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+        .stat-box { text-align: center; padding: 1.25rem 1rem; background: #f0f7ff; border-radius: 12px; border: 1px solid #dbeafe; }
+        .stat-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: #2563eb; line-height: 1; }
+        .stat-label { font-size: 0.8rem; color: #6b7280; margin-top: 0.35rem; }
+        /* PROCESS */
+        .process-step { padding: 1.5rem 0; border-bottom: 1px solid #e5e7eb; }
+        .process-step:last-child { border-bottom: none; padding-bottom: 0; }
+        .step-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
+        .step-number { width: 36px; height: 36px; background: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+        .step-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: #1a1a1a; }
+        .step-content { color: #374151; font-size: 0.9rem; line-height: 1.75; }
+        .step-content p { margin-bottom: 0.75rem; }
+        .step-content ul { margin-left: 1.25rem; margin-top: 0.5rem; }
+        .step-content li { margin-bottom: 0.4rem; }
+        /* Image BELOW text — not overlapping */
+        .step-media { width: 100%; border-radius: 10px; border: 1px solid #dbeafe; margin-top: 1rem; display: block; max-height: 360px; object-fit: contain; background: #1a1a1a; }
+        .img-placeholder { width: 100%; min-height: 160px; background: #f0f7ff; border: 2px dashed #bfdbfe; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #93c5fd; font-size: 0.85rem; margin-top: 1rem; }
+        footer { padding: 2rem 0; text-align: center; color: #9ca3af; font-size: 0.825rem; border-top: 1px solid #e5e7eb; }
+        @media(max-width:640px){ .header-content{flex-direction:column;gap:.75rem} nav ul{gap:1rem;flex-wrap:wrap;justify-content:center} .stats-row{grid-template-columns:1fr} }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-wide">
+            <div class="header-content">
+                <a href="index.html" class="logo">Chloe Polit</a>
+                <nav><ul>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul></nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="container">
+                <a href="projects.html" class="back-link">← Back to Projects</a>
+                <h1 class="project-title">TerraPatch: Procedural Map Generation</h1>
+                <p class="project-subtitle">Stochastic terrain generation system built in Unity · IMGD coursework · 2-person team</p>
+                <div class="project-tags">
+                    <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Procedural Generation</span><span class="tag">Game Development</span>
+                </div>
+                <div class="hero-links">
+                    <a href="Terrapatch.mp4" class="btn btn-primary" target="_blank">▶ Watch Demo</a>
+                    <a href="Terrapatch_Instructions.pdf" class="btn btn-secondary" target="_blank">View Instructions PDF</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDESHOW / FINAL RESULT -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Final Result</h2>
+
+                    <!-- SLIDESHOW -->
+                    <div class="slideshow" id="slideshow">
+                        <div class="slides" id="slides">
+                            <div class="slide">
+                                <img src="Terrapatch.mp4" alt="TerraPatch demo video" onerror="this.outerHTML='<video class=\'slide-video\' controls style=\'width:100%;max-height:460px;background:#1a1a1a;display:block;\'><source src=\'Terrapatch.mp4\' type=\'video/mp4\'>Your browser does not support video.</video>'">
+                                <div class="slide-caption">Demo: Full map generation in action</div>
+                            </div>
+                            <div class="slide">
+                                <img src="TerraTitle.jpg" alt="TerraPatch title screen" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                                <div class="slide-placeholder" style="display:none;">[ TerraTitle.jpg ]</div>
+                                <div class="slide-caption">Title screen and map selection UI</div>
+                            </div>
+                            <div class="slide">
+                                <img src="TerraDesign.png" alt="TerraPatch design sketches" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                                <div class="slide-placeholder" style="display:none;">[ TerraDesign.png ]</div>
+                                <div class="slide-caption">Initial terrain patch design sketches</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-controls">
+                        <button class="slide-btn" onclick="changeSlide(-1)">&#8592;</button>
+                        <div class="slide-dots" id="dots"></div>
+                        <button class="slide-btn" onclick="changeSlide(1)">&#8594;</button>
+                    </div>
+
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;margin-top:1.25rem;">Engineered a fully functional procedural map generator in Unity — players can trigger a new unique map layout on demand at runtime, with every generated map guaranteed to be structurally coherent and playable.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Project Overview</h2>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;margin-bottom:0.75rem;">TerraPatch is a stochastic map generation system that uses randomized weighted selection to procedurally assemble terrain patches into full, structurally coherent map layouts. Implemented in Unity (C#), the system applies rule-based placement constraints to ensure that generated maps are always playable — no disconnected terrain or inaccessible areas.</p>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;">Built a runtime UI allowing players to preview and instantly regenerate new maps without loading screens or frame drops. The generation logic was profiled and optimized for seamless, single-frame execution.</p>
+                    <div class="stats-row">
+                        <div class="stat-box"><div class="stat-value">500+</div><div class="stat-label">Lines of C# code</div></div>
+                        <div class="stat-box"><div class="stat-value">2 mo.</div><div class="stat-label">Development duration</div></div>
+                        <div class="stat-box"><div class="stat-value">2</div><div class="stat-label">Team size</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Development Process</h2>
+
+                    <div class="process-step">
+                        <div class="step-header"><div class="step-number">1</div><h3 class="step-title">Concept &amp; Terrain Design</h3></div>
+                        <div class="step-content">
+                            <p>Began with a dodging/platformer game concept, then shifted focus to terrain-first procedural generation. Sketched initial terrain pocket shapes and defined the visual language for different patch types (grass, water, rock, forest).</p>
+                            <ul>
+                                <li>Defined 6 unique terrain patch types with distinct visual styles</li>
+                                <li>Mapped adjacency rules: which patch types can border each other for coherent maps</li>
+                                <li>Decided on a grid-based system with weighted random selection per cell</li>
+                            </ul>
+                            <img src="TerraDesign.png" alt="Terrain design sketches" class="step-media" onerror="this.outerHTML='<div class=\'img-placeholder\''>[ TerraDesign.png ]</div>'">
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header"><div class="step-number">2</div><h3 class="step-title">System Architecture &amp; Implementation</h3></div>
+                        <div class="step-content">
+                            <p>Implemented the core generation algorithm in C# using a weighted random selection system. Each grid cell queries its neighbors, applies placement constraints, then selects a valid patch from a weighted probability distribution, producing varied but always valid maps.</p>
+                            <ul>
+                                <li>Built a configurable ScriptableObject-based patch library for easy content extension</li>
+                                <li>Implemented constraint propagation to prevent invalid adjacencies mid-generation</li>
+                                <li>Developed runtime UI: "Generate New Map" button triggers full regeneration in a single frame</li>
+                                <li>Optimized with object pooling to avoid GC spikes during regeneration</li>
+                            </ul>
+                            <img src="TerraTitle.jpg" alt="TerraPatch title screen" class="step-media" onerror="this.outerHTML='<div class=\'img-placeholder\''>[ TerraTitle.jpg ]</div>'">
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header"><div class="step-number">3</div><h3 class="step-title">Playtesting &amp; Polish</h3></div>
+                        <div class="step-content">
+                            <p>Conducted internal playtesting sessions to verify map playability and stress-test the generator with rapid sequential regenerations. Tuned patch weights based on playtest feedback to improve aesthetic variety while maintaining structural integrity.</p>
+                            <ul>
+                                <li>Validated 100+ generated maps for playability compliance</li>
+                                <li>Adjusted weight distributions to reduce over-representation of common patch types</li>
+                                <li>Polished landing screen and in-game UI for final demo presentation to faculty</li>
+                            </ul>
+                            <video src="Terrapatch.mp4" class="step-media" controls style="background:#1a1a1a;" onerror="this.outerHTML='<div class=\'img-placeholder\''>[ Terrapatch.mp4 — full demo video ]</div>'"></video>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container-wide">
+            <p>&copy; 2026 Chloe Polit · cmpolit@wpi.edu · <a href="https://github.com/chloepolit" style="color:#2563eb;">GitHub</a></p>
+        </div>
+    </footer>
+
+    <script>
+        let current = 0;
+        const slides = document.getElementById('slides');
+        const total = slides.children.length;
+        const dotsContainer = document.getElementById('dots');
+
+        // Build dots
+        for (let i = 0; i < total; i++) {
+            const d = document.createElement('div');
+            d.className = 'dot' + (i === 0 ? ' active' : '');
+            d.onclick = () => goTo(i);
+            dotsContainer.appendChild(d);
+        }
+
+        function goTo(n) {
+            current = (n + total) % total;
+            slides.style.transform = `translateX(-${current * 100}%)`;
+            document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+        }
+
+        function changeSlide(dir) { goTo(current + dir); }
+    </script>
+</body>
+</html>

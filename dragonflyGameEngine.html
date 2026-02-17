@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragonfly Game Engine – Chloe Polit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #fdfbf7 0%, #f8f6f1 25%, #faf8f3 50%, #f8f6f1 75%, #fdfbf7 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; color: #1a1a1a; line-height: 1.6; min-height: 100vh; }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        header { padding: 1.25rem 0; position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.93); backdrop-filter: blur(16px); border-bottom: 2px solid #2563eb; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: #1a1a1a; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #4b5563; text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.25s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; background: #2563eb; transition: width 0.25s; }
+        nav a:hover { color: #2563eb; } nav a:hover::after { width: 100%; }
+        .glass { background: rgba(255,255,255,0.78); backdrop-filter: blur(10px); border: 2px solid #2563eb; box-shadow: 0 6px 24px rgba(37,99,235,0.09); border-radius: 16px; }
+        .btn { padding: 0.7rem 1.6rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.875rem; transition: all 0.25s; display: inline-block; }
+        .btn-primary { background: #2563eb; color: #fff; border: 2px solid #2563eb; }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+        .btn-secondary { background: #fff; color: #2563eb; border: 2px solid #2563eb; }
+        .btn-secondary:hover { background: #eff6ff; transform: translateY(-2px); }
+        .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #2563eb; text-decoration: none; font-size: 0.875rem; font-weight: 600; margin-bottom: 1.75rem; }
+        .back-link:hover { gap: 0.6rem; }
+        .project-hero { padding: 2.5rem 0 1.5rem; }
+        .project-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; color: #1a1a1a; margin-bottom: 0.6rem; }
+        .project-subtitle { color: #6b7280; font-size: 1rem; margin-bottom: 1.25rem; }
+        .tag { font-size: 0.75rem; padding: 0.25rem 0.7rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 20px; color: #2563eb; font-weight: 500; display: inline-block; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+        .hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        section { padding: 1.5rem 0; }
+        .section-card { padding: 2rem; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: #1a1a1a; margin-bottom: 1.25rem; }
+        /* MEDIA — always below text */
+        .step-media { width: 100%; border-radius: 10px; border: 1px solid #dbeafe; margin-top: 1.25rem; display: block; max-height: 420px; object-fit: contain; background: #111; }
+        .media-caption { text-align: center; font-size: 0.78rem; color: #9ca3af; margin-top: 0.4rem; }
+        .img-placeholder { width: 100%; min-height: 160px; background: #f0f7ff; border: 2px dashed #bfdbfe; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #93c5fd; font-size: 0.85rem; margin-top: 1.25rem; }
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+        .stat-box { text-align: center; padding: 1.25rem 1rem; background: #f0f7ff; border-radius: 12px; border: 1px solid #dbeafe; }
+        .stat-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: #2563eb; line-height: 1; }
+        .stat-label { font-size: 0.8rem; color: #6b7280; margin-top: 0.35rem; }
+        .process-step { padding: 1.5rem 0; border-bottom: 1px solid #e5e7eb; }
+        .process-step:last-child { border-bottom: none; padding-bottom: 0; }
+        .step-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
+        .step-number { width: 36px; height: 36px; background: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+        .step-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: #1a1a1a; }
+        .step-content { color: #374151; font-size: 0.9rem; line-height: 1.75; }
+        .step-content p { margin-bottom: 0.75rem; }
+        .step-content ul { margin-left: 1.25rem; margin-top: 0.5rem; }
+        .step-content li { margin-bottom: 0.4rem; }
+        footer { padding: 2rem 0; text-align: center; color: #9ca3af; font-size: 0.825rem; border-top: 1px solid #e5e7eb; }
+        @media(max-width:640px){ .header-content{flex-direction:column;gap:.75rem} nav ul{gap:1rem;flex-wrap:wrap;justify-content:center} .stats-row{grid-template-columns:1fr} }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-wide">
+            <div class="header-content">
+                <a href="index.html" class="logo">Chloe Polit</a>
+                <nav><ul>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul></nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="container">
+                <a href="projects.html" class="back-link">← Back to Projects</a>
+                <h1 class="project-title">Dragonfly Game Engine &amp; TetriSlide</h1>
+                <p class="project-subtitle">Custom 2D game engine built from scratch in C++ using SFML for a full engine stack from the ground up. · Fall 2024</p>
+                <div class="project-tags">
+                    <span class="tag">C++</span><span class="tag">SFML</span><span class="tag">Engine Development</span><span class="tag">System Architecture</span>
+                </div>
+                <div class="hero-links">
+                    <a href="TetriSlide.mp4" class="btn btn-primary" target="_blank">▶ Watch Demo</a>
+                    <a href="https://github.com/chloepolit/dragonflyGameEngine" class="btn btn-secondary" target="_blank">View on GitHub →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL RESULT -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Final Result</h2>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;margin-bottom:1rem;">TetriSlide: a fully playable puzzle game built entirely on top of the custom Dragonfly engine and presented in a live demo to faculty and peers at WPI. The engine handles all rendering, input, physics, and game logic with no external game engine dependencies.</p>
+                    <img src="TetriSlide.jpg" alt="TetriSlide gameplay" class="step-media" onerror="this.outerHTML='<div class=\'img-placeholder\''>[ TetriSlide.jpg — final game screenshot ]</div>'">
+                    <p class="media-caption">TetriSlide: final playable game built on the Dragonfly engine</p>
+                    <div class="stats-row">
+                        <div class="stat-box"><div class="stat-value">1,000+</div><div class="stat-label">Lines of C++ code</div></div>
+                        <div class="stat-box"><div class="stat-value">2 mo.</div><div class="stat-label">Development duration</div></div>
+                        <div class="stat-box"><div class="stat-value">30 Hz</div><div class="stat-label">Fixed-timestep loop</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Project Overview</h2>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;margin-bottom:0.75rem;">Designed and implemented a fully custom 2D game engine in C++ using SFML, covering the complete engine stack from scratch: a fixed-timestep game loop (30 Hz), singleton manager architecture (Game, World, Display, Input, Log), a polymorphic game-object system with position, velocity, altitude, and solidness properties, and real-time keyboard and mouse event dispatch.</p>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;">Additional systems include ASCII character rendering with color support, collision detection with hard/soft/spectral object types, deferred object deletion, and out-of-bounds event generation. Delivered cross-platform with a portable build system.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Development Process</h2>
+
+                    <div class="process-step">
+                        <div class="step-header"><div class="step-number">1</div><h3 class="step-title">Core Engine Architecture</h3></div>
+                        <div class="step-content">
+                            <p>Designed and implemented the foundational engine systems from scratch: a fixed-timestep game loop (30 Hz), singleton manager pattern for subsystem isolation, and a polymorphic game-object base class supporting position, velocity, altitude, and solidness.</p>
+                            <ul>
+                                <li>Game manager controls the main loop, timing, and system initialization/shutdown</li>
+                                <li>World manager maintains the object registry and handles update/draw dispatch</li>
+                                <li>Log manager provides timestamped debug logging throughout all subsystems</li>
+                                <li>Portable Makefile build system for cross-platform compilation</li>
+                            </ul>
+                            <video src="2B.mp4" class="step-media" controls style="background:#111;" onerror="this.outerHTML='<div class=\'img-placeholder\''>[ 2B.mp4 — early engine milestone ]</div>'"></video>
+                            <p class="media-caption">Early engine milestone: core loop and object system running</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header"><div class="step-number">2</div><h3 class="step-title">Rendering, Input &amp; Event Systems</h3></div>
+                        <div class="step-content">
+                            <p>Extended the engine with a full rendering pipeline, real-time input handling, and a decoupled event dispatch system. Integrated SFML for windowing, rendering, and audio, while keeping game logic fully independent of the graphics library.</p>
+                            <ul>
+                                <li>ASCII rendering pipeline with per-character color and altitude based draw ordering</li>
+                                <li>Non-blocking keyboard and mouse event dispatch with events flowing through a central EventManager</li>
+                                <li>Collision detection system with hard, soft, and spectral object type classification</li>
+                                <li>Deferred object deletion to safely remove objects mid-frame without iterator invalidation</li>
+                                <li>Out of bounds event generation for boundary triggered game logic</li>
+                            </ul>
+                            <p>Validated the extended engine by implementing the SaucerShoot text-based game, a faculty-provided test harness used to verify engine correctness under realistic game conditions.</p>
+                            <video src="SaucerShoot.mp4" class="step-media" controls style="background:#111;" onerror="this.outerHTML='<div class=\'img-placeholder\''>[ SaucerShoot.mp4 — validation game running on engine ]</div>'"></video>
+                            <p class="media-caption">SaucerShoot running on the Dragonfly engine — functional validation milestone</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header"><div class="step-number">3</div><h3 class="step-title">TetriSlide: Building a Full Game</h3></div>
+                        <div class="step-content">
+                            <p>Designed and implemented TetriSlide, a complete dodging game built entirely on top of the Dragonfly engine with no additional framework dependencies. The game was presented in a live demo to WPI faculty and peers, demonstrating the engine's full capability under a real game workload.</p>
+                            <ul>
+                                <li>Implemented Tetris style block mechanics using the engine's object and event systems</li>
+                                <li>Developed scoring, level progression, and game-over state management</li>
+                                <li>Tuned the engine's timing and input responsiveness for gameplay feel</li>
+                                <li>Resolved edge cases in collision detection discovered during extended play sessions</li>
+                            </ul>
+                            <video src="TetriSlide.mp4" class="step-media" controls style="background:#111;" onerror="this.outerHTML='<div class=\'img-placeholder\''>[ TetriSlide.mp4 — full game demo ]</div>'"></video>
+                            <p class="media-caption">TetriSlide — live demo presented to WPI faculty and peers</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container-wide">
+            <p>&copy; 2026 Chloe Polit · cmpolit@wpi.edu · <a href="https://github.com/chloepolit" style="color:#2563eb;">GitHub</a></p>
+        </div>
+    </footer>
+</body>
+</html>

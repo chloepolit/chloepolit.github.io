@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Storyteller Generator – Chloe Polit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #fdfbf7 0%, #f8f6f1 25%, #faf8f3 50%, #f8f6f1 75%, #fdfbf7 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; color: #1a1a1a; line-height: 1.6; min-height: 100vh; }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        header { padding: 1.25rem 0; position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.93); backdrop-filter: blur(16px); border-bottom: 2px solid #2563eb; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: #1a1a1a; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #4b5563; text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.25s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; background: #2563eb; transition: width 0.25s; }
+        nav a:hover { color: #2563eb; } nav a:hover::after { width: 100%; }
+        .glass { background: rgba(255,255,255,0.78); backdrop-filter: blur(10px); border: 2px solid #2563eb; box-shadow: 0 6px 24px rgba(37,99,235,0.09); border-radius: 16px; }
+        .btn { padding: 0.7rem 1.6rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.875rem; transition: all 0.25s; display: inline-block; }
+        .btn-primary { background: #2563eb; color: #fff; border: 2px solid #2563eb; }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+        .btn-secondary { background: #fff; color: #2563eb; border: 2px solid #2563eb; }
+        .btn-secondary:hover { background: #eff6ff; transform: translateY(-2px); }
+        .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #2563eb; text-decoration: none; font-size: 0.875rem; font-weight: 600; margin-bottom: 1.75rem; }
+        .project-hero { padding: 2.5rem 0 1.5rem; }
+        .project-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; color: #1a1a1a; margin-bottom: 0.6rem; }
+        .project-subtitle { color: #6b7280; font-size: 1rem; margin-bottom: 1.25rem; }
+        .tag { font-size: 0.75rem; padding: 0.25rem 0.7rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 20px; color: #2563eb; font-weight: 500; display: inline-block; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+        .hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        section { padding: 1.5rem 0; }
+        .section-card { padding: 2rem; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: #1a1a1a; margin-bottom: 1.25rem; }
+        .step-media { width: 100%; border-radius: 10px; border: 1px solid #dbeafe; margin-top: 1.25rem; display: block; max-height: 420px; object-fit: contain; background: #111; }
+        .media-caption { text-align: center; font-size: 0.78rem; color: #9ca3af; margin-top: 0.4rem; }
+        .img-placeholder { width: 100%; min-height: 180px; background: #f0f7ff; border: 2px dashed #bfdbfe; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #93c5fd; font-size: 0.85rem; margin-top: 1.25rem; }
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+        .stat-box { text-align: center; padding: 1.25rem 1rem; background: #f0f7ff; border-radius: 12px; border: 1px solid #dbeafe; }
+        .stat-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: #2563eb; line-height: 1; }
+        .stat-label { font-size: 0.8rem; color: #6b7280; margin-top: 0.35rem; }
+        /* Architecture diagram callout */
+        .arch-box { background: #f8faff; border: 1px solid #dbeafe; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; font-family: monospace; font-size: 0.82rem; color: #374151; line-height: 1.8; }
+        .process-step { padding: 1.5rem 0; border-bottom: 1px solid #e5e7eb; }
+        .process-step:last-child { border-bottom: none; padding-bottom: 0; }
+        .step-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
+        .step-number { width: 36px; height: 36px; background: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+        .step-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: #1a1a1a; }
+        .step-content { color: #374151; font-size: 0.9rem; line-height: 1.75; }
+        .step-content p { margin-bottom: 0.75rem; }
+        .step-content ul { margin-left: 1.25rem; margin-top: 0.5rem; }
+        .step-content li { margin-bottom: 0.4rem; }
+        footer { padding: 2rem 0; text-align: center; color: #9ca3af; font-size: 0.825rem; border-top: 1px solid #e5e7eb; }
+        @media(max-width:640px){ .header-content{flex-direction:column;gap:.75rem} nav ul{gap:1rem;flex-wrap:wrap;justify-content:center} .stats-row{grid-template-columns:1fr} }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-wide">
+            <div class="header-content">
+                <a href="index.html" class="logo">Chloe Polit</a>
+                <nav><ul>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul></nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="container">
+                <a href="projects.html" class="back-link">← Back to Projects</a>
+                <h1 class="project-title">AI Storyteller Generator</h1>
+                <p class="project-subtitle">Interactive storybook game powered by OpenAI API · Python backend + Unity frontend · IMGD 4100 · Spring 2025</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span><span class="tag">OpenAI API</span><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">REST API</span><span class="tag">JSON</span>
+                </div>
+                <div class="hero-links">
+                    <a href="https://github.com/chloepolit/IMGD4100-Storyteller" class="btn btn-secondary" target="_blank">View on GitHub →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Project Overview</h2>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;margin-bottom:0.75rem;">Architected and implemented a full stack AI-powered interactive story game: a Python backend service interfaces with the OpenAI API to dynamically generate narrative content in response to player choices, while a Unity/C# frontend renders the story in a storybook-style interactive UI.</p>
+                    <p style="color:#374151;font-size:0.9rem;line-height:1.75;margin-bottom:1rem;">The system maintains narrative continuity across turns through structured prompt templates and managed conversation state, producing coherent, branching stories that respond meaningfully to player input.</p>
+                    <div class="arch-box">
+                        Unity (C#) Frontend
+                        &nbsp;&nbsp;↕ HTTP requests / JSON
+                        Python Backend (Flask)
+                        &nbsp;&nbsp;↕ OpenAI Chat API
+                        GPT Model → narrative text → Unity UI display
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-box"><div class="stat-value">2</div><div class="stat-label">Language stack (Python + C#)</div></div>
+                        <div class="stat-box"><div class="stat-value">Async</div><div class="stat-label">Real time story rendering</div></div>
+                        <div class="stat-box"><div class="stat-value">∞</div><div class="stat-label">Unique story paths</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section>
+            <div class="container">
+                <div class="section-card glass">
+                    <h2 class="section-title">Development Process</h2>
+
+                    <div class="process-step">
+                        <div class="step-header"><div class="step-number">1</div><h3 class="step-title">Architecture Design &amp; API Integration</h3></div>
+                        <div class="step-content">
+                            <p>Designed the two service architecture: a lightweight Python/Flask backend to handle OpenAI API calls, and a Unity frontend to manage game state and UI. Chose HTTP+JSON as the communication layer for simplicity and platform independence.</p>
+                            <ul>
+                                <li>Evaluated OpenAI Chat Completions API, selected for stateless call pattern compatible with managed conversation history</li>
+                                <li>Designed structured prompt templates: system message establishes narrative style, genre, and constraints; user messages carry player choices</li>
+                                <li>Implemented conversation history array management to maintain narrative continuity across multi-turn interactions</li>
+                                <li>Tested API response latency and set async handling strategy for Unity-side request flow</li>
+                            </ul>
+                            <img src="StoryBook.png" alt="Storybook" class="step-media" onerror="this.outerHTML='<div class=\'img-placeholder\''>[ StoryBook.png ] </div>'">
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header"><div class="step-number">2</div><h3 class="step-title">Python Backend Service</h3></div>
+                        <div class="step-content">
+                            <p>Built the Flask backend service handling all OpenAI communication, prompt engineering, and response parsing, fully decoupled from the Unity frontend.</p>
+                            <ul>
+                                <li>Implemented <code>/generate</code> endpoint accepting player input and returning structured narrative JSON</li>
+                                <li>Designed prompt template system: system prompt sets story genre, protagonist, and narrative rules; dynamic user messages inject player choices</li>
+                                <li>Managed rolling conversation history to stay within token limits while preserving story coherence</li>
+                                <li>Added response validation and error handling for malformed API responses or rate limit events</li>
+                                <li>Implemented asynchronous request handling to prevent blocking while awaiting OpenAI responses</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-header"><div class="step-number">3</div><h3 class="step-title">Unity Frontend &amp; Storybook UI</h3></div>
+                        <div class="step-content">
+                            <p>Developed the Unity/C# frontend, a storybook-style interactive game UI that sends player choices to the backend, receives generated narrative text, and renders it with typewriter-style animation for an immersive reading experience.</p>
+                            <ul>
+                                <li>Built Unity HTTP client using <code>UnityWebRequest</code> with async coroutine pattern for non-blocking API calls</li>
+                                <li>Implemented JSON serialization/deserialization for request/response payloads</li>
+                                <li>Designed storybook page layout: illustrated panels, narrative text area, and player-choice buttons</li>
+                                <li>Added typewriter text animation for narrative delivery and loading state while awaiting backend response</li>
+                                <li>Managed game state transitions: story start, mid-story choices, story endings, and restart flow</li>
+                            </ul>
+                           <img src="GameScreen.PNG" alt="Game Screen" class="step-media" onerror="this.outerHTML='<div class=\'img-placeholder\''>[ GameScreen.png ]</div>'">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container-wide">
+            <p>&copy; 2026 Chloe Polit · cmpolit@wpi.edu · <a href="https://github.com/chloepolit" style="color:#2563eb;">GitHub</a></p>
+        </div>
+    </footer>
+</body>
+</html>
